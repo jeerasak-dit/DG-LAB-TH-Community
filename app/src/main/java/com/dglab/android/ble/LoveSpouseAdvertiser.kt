@@ -61,7 +61,7 @@ class LoveSpouseAdvertiser(
         fun parseHexBytesOrNull(raw: String): ByteArray? {
             val cleaned = raw
                 .replace("0x", "", ignoreCase = true)
-                .replace(Regex("[\s:\-_]+"), "")
+                .filterNot { it.isWhitespace() || it == ':' || it == '-' || it == '_' }
                 .trim()
             if (cleaned.length < 2 || cleaned.length > 40 || cleaned.length % 2 != 0) return null
             if (!cleaned.all { it in '0'..'9' || it in 'a'..'f' || it in 'A'..'F' }) return null
@@ -71,7 +71,7 @@ class LoveSpouseAdvertiser(
         fun parseCompanyIdOrNull(raw: String): Int? {
             val cleaned = raw
                 .replace("0x", "", ignoreCase = true)
-                .replace(Regex("[\s:\-_]+"), "")
+                .filterNot { it.isWhitespace() || it == ':' || it == '-' || it == '_' }
                 .trim()
             if (cleaned.isEmpty() || cleaned.length > 4) return null
             return cleaned.toIntOrNull(16)?.takeIf { it in 0x0000..0xFFFF }
@@ -426,7 +426,7 @@ class LoveSpouseAdvertiser(
 
         val settings = AdvertiseSettings.Builder()
             .setAdvertiseMode(AdvertiseSettings.ADVERTISE_MODE_LOW_LATENCY)
-            .setTxPowerLevel(AdvertiseSettings.TX_POWER_HIGH)
+            .setTxPowerLevel(AdvertiseSettings.ADVERTISE_TX_POWER_HIGH)
             .setConnectable(true)
             .setTimeout(0)
             .build()
